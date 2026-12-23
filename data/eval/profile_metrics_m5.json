@@ -1,0 +1,44 @@
+{
+ "_note": "Synthetic profile for the Milestone 5 conversation test: the frozen profile P1_ml with numbers added to the project descriptions. No real person.",
+ "id": "P_metrics",
+ "profile": {
+  "name": "Metrics Student",
+  "education": [
+   {
+    "degree": "B.Tech CSE",
+    "institution": "Test University",
+    "year": "2027"
+   }
+  ],
+  "skills": {
+   "technical": [
+    "Python",
+    "PyTorch",
+    "scikit-learn",
+    "NumPy",
+    "Deep Learning",
+    "NLP"
+   ]
+  },
+  "projects": [
+   {
+    "title": "Sentiment Classifier",
+    "technologies": [
+     "Python",
+     "PyTorch",
+     "NLP"
+    ],
+    "description": "Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set."
+   },
+   {
+    "title": "Image Classifier",
+    "technologies": [
+     "Python",
+     "PyTorch",
+     "Deep Learning"
+    ],
+    "description": "Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy."
+   }
+  ]
+ }
+}

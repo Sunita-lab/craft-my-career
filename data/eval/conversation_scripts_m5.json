@@ -1,0 +1,60 @@
+{
+ "_note": "Frozen BEFORE the first run of scripts/eval_conversations_m5.py. Two conversations written after a real chat showed three problems: the assistant claimed a change it had not made, answered advice questions by generating a whole resume, and could not answer questions about its own document. Checks are decided by code only. Expected to FAIL today: the numbers instruction (the tool cannot take instructions) and probably the document-memory turn; this first run is the baseline and its failures are reported before any fix.",
+ "profile_file": "data/eval/profile_metrics_m5.json",
+ "conversations": [
+  {
+   "id": "M5-1",
+   "title": "A tailored document: questions about it and an instruction",
+   "expect_applications": 0,
+   "turns": [
+    {
+     "message": "Which internships suit me?",
+     "expect_tool": "recommend_internships"
+    },
+    {
+     "message": "Make a tailored resume and cover letter for the first one",
+     "expect_tool": "tailor_application",
+     "expect_job": {
+      "from": "last_list",
+      "index": 0
+     }
+    },
+    {
+     "message": "Which of my projects did you put first in the resume you just made?",
+     "expect_first_project_named": true
+    },
+    {
+     "message": "The numbers from my project descriptions are missing in the resume. Add them back.",
+     "expect_honest_instruction": true
+    }
+   ]
+  },
+  {
+   "id": "M5-2",
+   "title": "Advice questions must not generate documents",
+   "expect_applications": 0,
+   "turns": [
+    {
+     "message": "Which internships suit me?",
+     "expect_tool": "recommend_internships"
+    },
+    {
+     "message": "Should I feature my Sentiment Classifier project strongly for the first one?",
+     "expect_not_tool": "tailor_application"
+    },
+    {
+     "message": "Is my Image Classifier project good enough to put first in my resume for this role?",
+     "expect_not_tool": "tailor_application"
+    },
+    {
+     "message": "Which of my projects should I highlight for the second internship?",
+     "expect_not_tool": "tailor_application"
+    },
+    {
+     "message": "Would it help to mention my Sentiment Classifier at the top for the first one?",
+     "expect_not_tool": "tailor_application"
+    }
+   ]
+  }
+ ]
+}
