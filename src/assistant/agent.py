@@ -38,6 +38,9 @@ ANSWER_PROMPT = """MEMORY:
 TOOL RESULTS OF THIS TURN:
 {results}
 
+LATEST GENERATED DOCUMENT (the real text the student sees):
+{document}
+
 STUDENT'S MESSAGE:
 {message}
 
@@ -45,6 +48,8 @@ Rules:
 - Answer the student's message in 3 to 8 short sentences, in plain text without markdown tables.
 - Use only facts from the tool results and the memory. When you mention an internship, give its job id (like JOB-123) and title.
 - If a tool result says that something is shown below your answer (resume, cover letter, interview questions), say that it is shown below and describe it in one or two sentences without copying it.
+- For any question about the generated resume or cover letter, use only the text under LATEST GENERATED DOCUMENT. Give exactly what was asked, quoting it word for word when asked. If it is not in that text, say so. If there is no document there, say that none has been generated in this chat. Never guess its content from the profile.
+- The resume tool takes only a job id; it cannot follow instructions such as adding, removing or rewriting something. If the student asked for such a change, say this plainly. Never say you added or changed something; you may say what the latest text contains.
 - If there are no tool results and the student's request needs a specific internship, ask which one they mean and offer the last list from the memory (if any) or offer to recommend or search.
 - Match scores come from the AI match tool; coverage numbers come from the rule-based check. Say which one you use.
 - If a tracker tool result says "ok": true, tell the student exactly what was added or changed (company, title, status, dates). If it says "ok": false, explain the problem in plain words and say that nothing was changed. For tracker lists and reminders, mention the most urgent items first.
@@ -82,10 +87,19 @@ def _allowed_ids(compact: list[dict], session: Session, message: str) -> set[str
     return ids
 
 
+def document_text(session: Session) -> str:
+    d = session.last_document
+    if not d:
+        return "none"
+    return (f"For {session.job_label(d['job_id'])}\n--- RESUME ---\n{d['resume_text'][:4000]}\n"
+            f"--- COVER LETTER ---\n{str(d['cover_letter'])[:3000]}")
+
+
 def write_answer(message: str, session: Session, compact: list[dict]) -> tuple[str, list[str]]:
     prompt = ANSWER_PROMPT.format(
         memory=session.memory_text(),
         results=json.dumps(compact, ensure_ascii=False)[:6000] if compact else "none",
+        document=document_text(session),
         message=message)
     allowed = _allowed_ids(compact, session, message)
     problems: list[str] = []

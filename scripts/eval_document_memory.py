@@ -100,7 +100,8 @@ def main() -> None:
                 return
             checks = {kind: check(kind, result.answer, resume),
                       "no_new_document": "tailor_application" not in tools}
-        turns.append({"message": message, "tools": tools, "answer": result.answer, "checks": checks})
+        turns.append({"message": message, "tools": tools, "answer": result.answer, "checks": checks,
+                      "resume_at_this_turn": resume})
         print(f"\nTurn {i}: {message}\nTools: {tools or 'none'} | checks: {checks or 'setup turn'}\n{result.answer}")
         time.sleep(PACE_SECONDS)
     asked = [t for t in turns if t["checks"]]

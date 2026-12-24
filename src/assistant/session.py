@@ -16,6 +16,7 @@ class Session:
     history: list[dict] = field(default_factory=list)       # {"role": "user"|"assistant", "text": str}
     tool_log: list[dict] = field(default_factory=list)      # one entry per tool decision (routing eval)
     student_id: int | None = None                # needed by the tracker tools (None = tracker not available)
+    last_document: dict | None = None            # latest generated resume and cover letter (job_id and texts)
 
     def add_turn(self, role: str, text: str) -> None:
         self.history.append({"role": role, "text": text})
@@ -38,6 +39,11 @@ class Session:
             lines += [f"  {n}. {self.job_label(j)}" for n, j in enumerate(self.last_job_ids, 1)]
         else:
             lines.append("Last list shown to the student: none")
+        if self.last_document:
+            lines.append("Latest generated resume and cover letter: for "
+                         f"{self.job_label(self.last_document['job_id'])}. Their text is available to the answer step.")
+        else:
+            lines.append("Latest generated resume and cover letter: none")
         recent = self.history[-PROMPT_TURNS:]
         if recent:
             lines.append("Recent conversation:")
