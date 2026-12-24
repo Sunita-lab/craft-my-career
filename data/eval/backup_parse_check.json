@@ -1,0 +1,96 @@
+{
+  "groq": {
+    "resume_01": {
+      "seconds": 2.2,
+      "answered_by": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    },
+    "resume_04": {
+      "seconds": 3.1,
+      "answered_by": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    },
+    "resume_07": {
+      "seconds": 1.4,
+      "answered_by": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    }
+  },
+  "nvidia": {
+    "resume_01": {
+      "seconds": 7.4,
+      "answered_by": {
+        "provider": "nvidia",
+        "model": "qwen/qwen4-35b-a3b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    },
+    "resume_04": {
+      "seconds": 8.6,
+      "answered_by": {
+        "provider": "nvidia",
+        "model": "qwen/qwen4-35b-a3b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    },
+    "resume_07": {
+      "seconds": 13.1,
+      "answered_by": {
+        "provider": "nvidia",
+        "model": "qwen/qwen4-35b-a3b"
+      },
+      "checks": {
+        "name": true,
+        "email": true,
+        "phone": true,
+        "technical_skills": true,
+        "education_count": true,
+        "project_count": true
+      }
+    }
+  }
+}
