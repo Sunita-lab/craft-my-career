@@ -20,6 +20,7 @@ def sync_context(chat: dict, student_id: int) -> None:
     state = st.session_state.get("match_results")
     if state and state[0] == student_id and chat.get("synced_matches") != id(state[1]):
         session.last_job_ids = [item["job"]["job_id"] for item in state[1]]
+        session.page_list = [(item["job"]["job_id"], item["match"].score) for item in state[1]]
         chat["synced_matches"] = id(state[1])
     target = st.session_state.get(TARGET_KEY)
     if target in session.jobs and chat.get("synced_target") != target:

@@ -38,7 +38,7 @@ ANSWER_PROMPT = """MEMORY:
 TOOL RESULTS OF THIS TURN:
 {results}
 
-LATEST GENERATED DOCUMENT (the real text the student sees):
+GENERATED DOCUMENTS (the real texts the student has seen):
 {document}
 
 STUDENT'S MESSAGE:
@@ -48,8 +48,12 @@ Rules:
 - Answer the student's message in 3 to 8 short sentences, in plain text without markdown tables.
 - Use only facts from the tool results and the memory. When you mention an internship, give its job id (like JOB-123) and title.
 - If a tool result says that something is shown below your answer (resume, cover letter, interview questions), say that it is shown below and describe it in one or two sentences without copying it.
-- For any question about the generated resume or cover letter, use only the text under LATEST GENERATED DOCUMENT. Give exactly what was asked, quoting it word for word when asked. If it is not in that text, say so. If there is no document there, say that none has been generated in this chat. Never guess its content from the profile.
+- For any question about the generated resume or cover letter, use only the texts under GENERATED DOCUMENTS (\"that resume\" means the latest one). Give exactly what was asked, quoting it word for word when asked. If it is not in that text, say so. If there is no document there, say that none has been generated in this chat. Never guess its content from the profile.
 - The resume tool takes only a job id; it cannot follow instructions such as adding, removing or rewriting something. If the student asked for such a change, say this plainly. Never say you added or changed something; you may say what the latest text contains.
+- The resume tool always makes a resume and a cover letter together, for one job per message. If the student asked for only one of the two, or for several jobs, say this plainly.
+- There can be two different lists: the Opportunity Crafter page list in the memory, and lists from your own tools, which are printed under your answer. Say which one you mean. A tool list in this turn is a new list shown to the student; never deny having shown it. If the student asks for the page list, give it from the memory with its scores.
+- Do not agree that a place is near the student's home or that a role suits them unless the data shows it; you may repeat that the student said so.
+- Each version is written separately for its job, so the order of projects can differ. The reason for an order is not recorded; if you suggest one, call it your guess.
 - If there are no tool results and the student's request needs a specific internship, ask which one they mean and offer the last list from the memory (if any) or offer to recommend or search.
 - Match scores come from the AI match tool; coverage numbers come from the rule-based check. Say which one you use.
 - If a tracker tool result says "ok": true, tell the student exactly what was added or changed (company, title, status, dates). If it says "ok": false, explain the problem in plain words and say that nothing was changed. For tracker lists and reminders, mention the most urgent items first.
@@ -82,17 +86,21 @@ def _allowed_ids(compact: list[dict], session: Session, message: str) -> set[str
     ids = set(re.findall(r"JOB-\d+", json.dumps(compact, ensure_ascii=False).upper()))
     ids |= set(re.findall(r"JOB-\d+", message.upper()))
     ids |= set(session.last_job_ids)
+    ids |= {job_id for job_id, _ in session.page_list} | set(session.documents)
     if session.selected_job_id:
         ids.add(session.selected_job_id)
     return ids
 
 
 def document_text(session: Session) -> str:
-    d = session.last_document
-    if not d:
+    """The text of the three latest generated documents (all job ids are listed in the memory)."""
+    recent = list(session.documents.items())[-3:]
+    if not recent:
         return "none"
-    return (f"For {session.job_label(d['job_id'])}\n--- RESUME ---\n{d['resume_text'][:4000]}\n"
-            f"--- COVER LETTER ---\n{str(d['cover_letter'])[:3000]}")
+    return "\n\n".join(
+        f"For {session.job_label(job_id)}{' (latest)' if n == len(recent) else ''}\n"
+        f"--- RESUME ---\n{d['resume_text'][:4000]}\n--- COVER LETTER ---\n{str(d['cover_letter'])[:3000]}"
+        for n, (job_id, d) in enumerate(recent, 1))
 
 
 def write_answer(message: str, session: Session, compact: list[dict]) -> tuple[str, list[str]]:
@@ -129,6 +137,8 @@ def respond(message: str, session: Session, max_steps: int = MAX_STEPS) -> TurnR
                 break
             if any(c["tool"] == decision.tool and c["args"] == decision.args for c in turn.tool_calls):
                 break  # the same call again would add nothing
+            if decision.tool == "tailor_application" and any(c["tool"] == decision.tool for c in turn.tool_calls):
+                break  # documents for one job per message; a second job was never asked for one by one
             result = run_tool(decision.tool, decision.args, session)
             turn.tool_calls.append({"tool": decision.tool, "args": decision.args,
                                     "reason": decision.reason, "attempts": decision.attempts})

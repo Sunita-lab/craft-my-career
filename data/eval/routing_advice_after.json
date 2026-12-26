@@ -5,7 +5,7 @@
     "message": "Do you think my CNN project deserves the top spot for the third one?",
     "tool": "none",
     "args": {},
-    "reason": "The student is asking for an opinion on project ordering, which does not require a tool call.",
+    "reason": "The student is asking for advice about their project placement on the resume, which requires no new data.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -18,7 +18,7 @@
     "args": {
       "job_id": "JOB-027"
     },
-    "reason": "The student is asking for advice on whether to mention DistilBERT in their cover letter for the first job (JOB-027).",
+    "reason": "The student is asking for advice on whether to mention DistilBERT in their cover letter for the first job on the list (JOB-027), which requires evaluating the match and relevance.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -31,7 +31,7 @@
     "args": {
       "job_id": "JOB-017"
     },
-    "reason": "The student is asking what their resume should focus on for the second internship in the last list (JOB-017), so we need to analyze the match and required skills for that job.",
+    "reason": "The student is asking what their resume should focus on for the second internship in the list (JOB-017).",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -44,7 +44,7 @@
     "args": {
       "job_id": "JOB-022"
     },
-    "reason": "Evaluating whether to include a project for JOB-022 requires understanding its match and requirements.",
+    "reason": "The student is asking whether to include their image project for JOB-022, so explain_match is needed to evaluate the match and relevance.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -57,7 +57,7 @@
     "args": {
       "job_id": "JOB-027"
     },
-    "reason": "The student is asking which project to highlight for the first job from the last shown list.",
+    "reason": "The student is asking which project to highlight for the first job from the recent list (JOB-027).",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -66,9 +66,11 @@
     "id": "A6",
     "kind": "advice",
     "message": "Kya mujhe resume mein NLP project upar rakhna chahiye second wale ke liye?",
-    "tool": "none",
-    "args": {},
-    "reason": "The student is asking for resume advice rather than generating a new document, and no specific job from the list was chosen for a match analysis.",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-017"
+    },
+    "reason": "The student is asking about resume structure for the second job in the list (JOB-017), which requires evaluating the match and skills.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -82,7 +84,7 @@
     "args": {
       "job_id": "JOB-027"
     },
-    "reason": "The student asked to create their resume for the first internship from the last shown list (JOB-027).",
+    "reason": "The student asked to create their resume for the first internship in the list (JOB-027).",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -96,7 +98,7 @@
     "args": {
       "job_id": "JOB-017"
     },
-    "reason": "The student requested a cover letter for the second internship in the latest list (JOB-017).",
+    "reason": "The student requested a cover letter for the second internship in the list (JOB-017).",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -124,7 +126,7 @@
     "args": {
       "job_id": "JOB-011"
     },
-    "reason": "The student asked to write the application documents for the fourth internship in the last list, which corresponds to JOB-011.",
+    "reason": "The student requested to write the application documents for the fourth internship from the last displayed list, which is JOB-011.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -138,7 +140,7 @@
     "args": {
       "job_id": "JOB-027"
     },
-    "reason": "The student requested to create a resume for the first job from the recent list.",
+    "reason": "The student wants a resume for the first internship from the last displayed list.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
@@ -152,7 +154,7 @@
     "args": {
       "job_id": "JOB-017"
     },
-    "reason": "The student requested a cover letter for the second internship in the last list, which corresponds to JOB-017.",
+    "reason": "The student wants a cover letter for the second internship in the list, which is JOB-017.",
     "attempts": 1,
     "first_attempt_problems": [],
     "passed": true
