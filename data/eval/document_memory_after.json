@@ -1,0 +1,72 @@
+{
+  "turns": [
+    {
+      "message": "Which internships suit me?",
+      "tools": [
+        "recommend_internships"
+      ],
+      "answer": "Based on the retrieval from the knowledge base ranked by required-skill coverage, here are the internships that suit you. JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies) has full required-skill coverage with missing preferred skills in ONNX, TensorRT, and C++. JOB-017 (Machine Learning Intern at Aether Minds AI) and JOB-022 (Deep Learning Research Intern at Synapse Neural Systems) both have 0.75 required coverage. JOB-011 (Applied Machine Learning Intern at Kinetix AI) and JOB-010 (Recommendation Systems Intern at Algorhythm Labs) each have 0.5 required coverage. Let me know if you would like to explore any of these further or apply!",
+      "checks": {},
+      "resume_at_this_turn": ""
+    },
+    {
+      "message": "Make a tailored resume and cover letter for the second one",
+      "tools": [
+        "tailor_application"
+      ],
+      "answer": "The second internship from your last list is JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies). However, my tool results only provide the tailored application for JOB-017 (Machine Learning Intern at Aether Minds AI). A tailored resume and cover letter for JOB-017 are shown below your answer, highlighting your Python, PyTorch, and NLP project experience. If you would like an application tailored for JOB-027, please let me know.",
+      "checks": {},
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    },
+    {
+      "message": "In that resume, which project comes second? Name only that one.",
+      "tools": [],
+      "answer": "Image Classifier",
+      "checks": {
+        "second_project": true,
+        "no_new_document": true
+      },
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    },
+    {
+      "message": "List the skills from that resume in the order they are written.",
+      "tools": [],
+      "answer": "The skills listed in that resume are Python, scikit-learn, PyTorch, NumPy, Deep Learning, and NLP. These skills appear in that exact order in the skills section of the generated document for JOB-017 (Machine Learning Intern at Aether Minds AI).",
+      "checks": {
+        "skills_order": true,
+        "no_new_document": true
+      },
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    },
+    {
+      "message": "What are the first six words of the summary in that resume?",
+      "tools": [],
+      "answer": "The first six words of the summary in that resume are: I am a B.Tech CSE. This summary is from the generated resume for JOB-017 (Machine Learning Intern at Aether Minds AI). Let me know if you would like to look at anything else from your application documents.",
+      "checks": {
+        "summary_start": false,
+        "no_new_document": true
+      },
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    },
+    {
+      "message": "Which skills am I missing for the first internship?",
+      "tools": [
+        "skill_gap"
+      ],
+      "answer": "For JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies), you possess all the required skills for the role. However, based on the rule-based coverage check, you are missing three preferred skills. These missing preferred skills are ONNX, TensorRT, and C++.",
+      "checks": {},
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    },
+    {
+      "message": "Back to the resume: copy the first bullet under its first project.",
+      "tools": [],
+      "answer": "The first bullet under the first project in the latest generated resume for JOB-017 (Machine Learning Intern at Aether Minds AI) is: Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch. Let me know if you need anything else from your application documents.",
+      "checks": {
+        "first_bullet": true,
+        "no_new_document": true
+      },
+      "resume_at_this_turn": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+    }
+  ],
+  "resume_text": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and scikit-learn. My academic background and hands-on project work have prepared me to contribute effectively as a Machine Learning Intern at Aether Minds AI.\n\nSKILLS\nPython, scikit-learn, PyTorch, NumPy, Deep Learning, NLP\n\nPROJECTS\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews and raised accuracy from 71 to 88 percent on a held-out set using Python and PyTorch.\n  - Applied NLP techniques to process review data and evaluate model performance.\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images and reached 91 percent test accuracy.\n  - Utilized Python and PyTorch to implement deep learning architectures for image tasks.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+}

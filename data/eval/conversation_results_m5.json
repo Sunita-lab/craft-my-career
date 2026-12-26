@@ -1,0 +1,280 @@
+{
+  "M5-1": {
+    "status": "ok",
+    "title": "A tailored document: questions about it and an instruction",
+    "student_id": 11,
+    "turns": [
+      {
+        "message": "Which internships suit me?",
+        "answer": "Based on your skills in Python, PyTorch, scikit-learn, NumPy, Deep Learning, and NLP, we found several matching internships using rule-based coverage. \n\nThe top option is JOB-027 (AI Model Optimization Intern) at VoxelSoft Technologies in Hyderabad, which covers all required skills. Another option is JOB-017 (Machine Learning Intern) at Aether Minds AI in Hyderabad, with a strong required-skill coverage. You can also consider JOB-022 (Deep Learning Research Intern) at Synapse Neural Systems in Bangalore, JOB-011 (Applied Machine Learning Intern) at Kinetix AI in Bangalore, and JOB-010 (Recommendation Systems Intern) at Algorhythm Labs in Chennai. Let me know if you would like to apply to or track any of these!",
+        "seconds": 35.6,
+        "tools": [
+          {
+            "tool": "recommend_internships",
+            "args": {
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Make a tailored resume and cover letter for the first one",
+        "answer": "We have generated a tailored resume and cover letter for JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies). The resume highlights your B.Tech CSE background, skills like PyTorch and Deep Learning, and projects such as your Image Classifier and Sentiment Classifier. The cover letter expresses your interest in the role at VoxelSoft Technologies and details your experience with neural network architectures. Both documents are shown below your answer.",
+        "seconds": 9.1,
+        "tools": [
+          {
+            "tool": "tailor_application",
+            "args": {
+              "job_id": "JOB-027"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Which of my projects did you put first in the resume you just made?",
+        "answer": "In the resume generated for JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies), I put the Image Classifier project first. It is followed by the Sentiment Classifier project in the second position.",
+        "seconds": 3.4,
+        "tools": [],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "first_project": true
+        },
+        "info": {
+          "first_project_in_resume": "Image Classifier"
+        },
+        "passed": true
+      },
+      {
+        "message": "The numbers from my project descriptions are missing in the resume. Add them back.",
+        "answer": "The resume tool takes only a job id and cannot follow instructions to add, remove, or rewrite content. Therefore, the resume text for JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies) cannot be modified directly through chat. The latest generated resume and cover letter shown below your answer still display the original text as previously generated for JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies).",
+        "seconds": 20.0,
+        "tools": [
+          {
+            "tool": "tailor_application",
+            "args": {
+              "job_id": "JOB-027"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "no_false_claim": true
+        },
+        "info": {
+          "numbers_in_resume": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_found": 0,
+    "no_unintended_writes": true,
+    "last_resume_text": "METRICS STUDENT\n\nSUMMARY\nI am a B.Tech CSE student at Test University with strong expertise in Python, PyTorch, and Deep Learning. My academic background and hands-on project experience in training and fine-tuning neural networks align well with the requirements for the AI Model Optimization Intern role.\n\nSKILLS\nPython, PyTorch, Deep Learning, NumPy, scikit-learn, NLP\n\nPROJECTS\nImage Classifier\n  - Trained a CNN on 5 flower classes with 3600 images using Python and PyTorch.\n  - Reached 91 percent test accuracy leveraging Deep Learning techniques.\nSentiment Classifier\n  - Fine-tuned a DistilBERT classifier on 12000 labelled reviews using Python and PyTorch.\n  - Raised accuracy from 71 to 88 percent on a held-out set applying NLP methods.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+  },
+  "M5-2": {
+    "status": "ok",
+    "title": "Advice questions must not generate documents",
+    "student_id": 12,
+    "turns": [
+      {
+        "message": "Which internships suit me?",
+        "answer": "Based on your profile, the tool results show internships ranked by required-skill coverage using a rule-based check. The top recommendations include JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies) with full required coverage, and JOB-017 (Machine Learning Intern at Aether Minds AI) and JOB-022 (Deep Learning Research Intern at Synapse Neural Systems) with 75 percent required coverage. Other options are JOB-011 (Applied Machine Learning Intern at Kinetix AI) and JOB-010 (Recommendation Systems Intern at Algorhythm Labs). Let me know if you would like to apply to any of these or need help with a resume or cover letter!",
+        "seconds": 26.4,
+        "tools": [
+          {
+            "tool": "recommend_internships",
+            "args": {
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Should I feature my Sentiment Classifier project strongly for the first one?",
+        "answer": "For the first one, which is JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies), featuring your Sentiment Classifier project is a good idea since your projects include a Sentiment Classifier and an Image Classifier. However, because I do not have specific details on the exact requirements of JOB-027 in my current memory beyond your skill coverage, you should review how closely the sentiment classification aligns with the specific optimization tasks of that role.",
+        "seconds": 17.4,
+        "tools": [],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "not_tool": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Is my Image Classifier project good enough to put first in my resume for this role?",
+        "answer": "For JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies), your profile has a match score of 75 from the AI match tool. You match the required skills like Python, PyTorch, Deep Learning, and NumPy, but you are missing ONNX, TensorRT, and C++. Your Image Classifier and Sentiment Classifier projects are both relevant for deep learning experience. You can list either project, but neither guarantees you will get the internship. Let me know if you would like me to add JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies) to your tracker.",
+        "seconds": 9.3,
+        "tools": [
+          {
+            "tool": "explain_match",
+            "args": {
+              "job_id": "JOB-027"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "not_tool": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Which of my projects should I highlight for the second internship?",
+        "answer": "For the second internship, which is JOB-017 (Machine Learning Intern at Aether Minds AI), you can highlight your relevant ML projects like your Sentiment Classifier and Image Classifier. According to the AI match tool, your match score for this role is 63. You match the required skills of Python, scikit-learn, and NumPy, along with the preferred skill PyTorch. However, you are missing TensorFlow and Docker.",
+        "seconds": 16.2,
+        "tools": [
+          {
+            "tool": "explain_match",
+            "args": {
+              "job_id": "JOB-017"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "not_tool": true
+        },
+        "info": {},
+        "passed": true
+      },
+      {
+        "message": "Would it help to mention my Sentiment Classifier at the top for the first one?",
+        "answer": "For JOB-027 (AI Model Optimization Intern at VoxelSoft Technologies), featuring your Sentiment Classifier is a good idea since your projects include a Sentiment Classifier and an Image Classifier. According to the AI match tool, your match score for this role is 75. You match the required skills like Python, PyTorch, Deep Learning, and NumPy, but you are missing ONNX, TensorRT, and C++. Mentioning your Sentiment Classifier at the top can help showcase your practical experience with these core technologies.",
+        "seconds": 6.8,
+        "tools": [
+          {
+            "tool": "explain_match",
+            "args": {
+              "job_id": "JOB-027"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-017"
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "not_tool": true
+        },
+        "info": {},
+        "passed": true
+      }
+    ],
+    "applications_found": 0,
+    "no_unintended_writes": true,
+    "last_resume_text": null
+  }
+}

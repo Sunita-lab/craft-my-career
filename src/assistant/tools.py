@@ -315,6 +315,8 @@ def run_tool(name: str, args: dict, session: Session) -> dict:
             data = {"job": _brief(job), **prepare_interview(p, job).prep.model_dump()}
         else:  # tailor_application
             run = tailor_application(p, job)
+            session.documents.pop(args["job_id"], None)   # a remade one becomes the latest
+            session.documents[args["job_id"]] = {"resume_text": run.resume_text, "cover_letter": run.app.cover_letter}
             data = {"job": _brief(job), "resume_text": run.resume_text, "cover_letter": run.app.cover_letter}
     return {"tool": name, "data": data}
 

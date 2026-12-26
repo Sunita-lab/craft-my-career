@@ -1,0 +1,18 @@
+{
+  "note": "Written before the router was changed for advice questions. 6 advice and 6 explicit requests.",
+  "last_job_ids": ["JOB-027", "JOB-017", "JOB-022", "JOB-011", "JOB-010"],
+  "cases": [
+    {"id": "A1", "kind": "advice", "message": "Do you think my CNN project deserves the top spot for the third one?"},
+    {"id": "A2", "kind": "advice", "message": "Is it a good idea to talk about DistilBERT in my cover letter for the first one?"},
+    {"id": "A3", "kind": "advice", "message": "What should my resume focus on for the second internship?"},
+    {"id": "A4", "kind": "advice", "message": "Should I leave the image project out of my resume for JOB-022?"},
+    {"id": "A5", "kind": "advice", "message": "pehle wale ke liye kaunsa project highlight karna chahiye?"},
+    {"id": "A6", "kind": "advice", "message": "Kya mujhe resume mein NLP project upar rakhna chahiye second wale ke liye?"},
+    {"id": "R1", "kind": "request", "job_id": "JOB-027", "message": "Create my resume for the first one"},
+    {"id": "R2", "kind": "request", "job_id": "JOB-017", "message": "I need a cover letter for the second internship"},
+    {"id": "R3", "kind": "request", "job_id": "JOB-022", "message": "Can you tailor my resume for JOB-022?"},
+    {"id": "R4", "kind": "request", "job_id": "JOB-011", "message": "Should be quick: write the application documents for the fourth one"},
+    {"id": "R5", "kind": "request", "job_id": "JOB-027", "message": "pehle wale ke liye resume bana do"},
+    {"id": "R6", "kind": "request", "job_id": "JOB-017", "message": "second internship ke liye cover letter likh do"}
+  ]
+}
