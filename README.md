@@ -433,7 +433,7 @@ M4.1 (application tracking) and M4.2 (system testing) are done; M4.3 (optimizati
 | Login, per-student access, guide | Done | `src/auth.py`, `app/auth_ui.py`, `app/guide.py`, `app/main.py` |
 | M4.2 End-to-end, RAG, routing and conversation tests | Done (small samples) | `scripts/e2e_workflow.py`, `eval_rag_m4.py`, `eval_routing_m4.py`, `eval_conversations_m4.py` |
 | M4.3 Optimization | Partly done | one measured experiment (skill-name matching), fixes after failures, see below |
-| M4.4 Documentation, report, demo | README section done; the project report and the demo script are not in this repository yet | this README |
+| M4.4 Documentation, report, demo | README section done; the project report is in `docs/CraftMyCareer_Project_Report.pdf` | this README, `docs/CraftMyCareer_Project_Report.pdf` |
 | Deployment on a public host | **Not done** at the time of writing | see "Deployment" |
 
 **App layout.** The app now starts with a login page (Log in / Sign up). After login every tab shows only the logged-in student. The sidebar shows the progress (profile saved, internships matched, resume saved in the tracker, applications tracked) and the next step; each tab starts with one line that says what it is for. There are seven tabs: Profile, Matching, Skill gap, Interview prep, Resume & cover letter, Career assistant and **Application tracker**.
