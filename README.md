@@ -1,18 +1,41 @@
-# ACCA: AI Career Companion Agent
+# CraftMyCareer
 
-**AI Career Companion Agent for Internship Matching and Interview Preparation**
+CraftMyCareer is a multi-agent AI system that reads a student's resume, matches it with internships, finds skill gaps and helps prepare applications and interviews.
 
-ACCA is a multi-agent AI system that understands a student's resume, matches them with suitable internships, finds their skill gaps, and helps them prepare for applications and interviews.
+- **Live app:** https://craftmycareer.streamlit.app
+- **Repository:** https://github.com/Sunita-lab/craft-my-career
+- **Status:** the project is ongoing. The Milestone 4 demo was on 16 December 2026; later work is listed under [After 16 December](#after-16-december).
+
+> **Use synthetic data only.** All postings are fictional and all data in this repository is synthetic. Do not enter a real resume or personal details in the live app: the text is sent to Google Gemini and, if Gemini fails, may be sent to the backup providers Groq or NVIDIA.
+
+## Current app
+
+| Sidebar page | What it does |
+|---|---|
+| Home | Overview and next step |
+| Profile Crafter | Upload a resume and see the saved profile |
+| Opportunity Crafter | Match internships with AI scores |
+| Skill Crafter | Skill gap and qualification check |
+| Resume Crafter | Tailored resume and cover letter |
+| Interview Crafter | Interview questions and revision topics |
+| Crafty | Chat assistant with tools and session memory |
+| Application Tracker | Applications, reminders, history and saved documents |
+
+**Stack:** Python 3.12, Streamlit, Google Gemini (`gemini-3.5-flash-lite`, fallback `gemini-3.8-flash`, embeddings `gemini-embedding-001`), optional Groq and NVIDIA backups for text generation, ChromaDB, SQLite, Pydantic, pdfplumber.
+
+**Hosted app limits:** the app runs on Streamlit Community Cloud. The database is not durable (a reboot or redeploy resets accounts, results and documents). Synthetic demo accounts are re-created at start. The app sleeps after 12 idle hours, and all users share a free-tier quota.
 
 ---
 
 ## Problem Statement
 
-Students applying for internships often do not know which internships fit their skills, which skills they are missing, or how to practise for interviews. ACCA builds a structured profile from the student's resume and uses specialised AI agents, backed by a job-posting knowledge base (RAG), to guide the student end to end.
+Students applying for internships often do not know which internships fit their skills, which skills they are missing, or how to practise for interviews. CraftMyCareer builds a structured profile from the student's resume and uses specialised AI agents, backed by a job-posting knowledge base (RAG), to guide the student end to end.
 
 ---
 
-## System Architecture (v1)
+## Initial plan: System Architecture (v1)
+
+> This is the plan from the start of the project, kept for history. Parts of it changed, for example no FastAPI layer was built. See [Current app](#current-app) and Architecture (v4).
 
 ```mermaid
 flowchart TD
@@ -52,7 +75,7 @@ Resume upload → text extraction → LLM-based structured extraction → valida
 
 ---
 
-## Agent Roles
+## Initial plan: Agent Roles
 
 | Agent | Responsibility |
 |---|---|
@@ -65,7 +88,7 @@ Resume upload → text extraction → LLM-based structured extraction → valida
 
 ---
 
-## Tech Stack (proposed)
+## Initial plan: Tech Stack
 
 | Layer | Tool |
 |---|---|
@@ -227,6 +250,8 @@ python -m streamlit run app/main.py
 ```
 
 ## Milestone 3 Status: Skill Gap, Application Materials, Interview Preparation and Career Assistant
+
+> **Historical snapshot.** This section describes the project at the time of this milestone. For later changes see [After 16 December](#after-16-december).
 
 All four M3 agents are implemented and tested. Quality ratings (AI judge and manual spot-checks) are still in progress and are marked **pending** below. **Everything runs on synthetic data** (synthetic resumes and synthetic internship postings); no real personal data is used.
 
@@ -398,6 +423,8 @@ The evaluation scripts save after every case and can be re-run to resume; they p
 
 ## Milestone 4 Status: Application Tracking, System Testing, Optimization and Documentation
 
+> **Historical snapshot.** This section describes the project at the time of this milestone. For later changes see [After 16 December](#after-16-december).
+
 M4.1 (application tracking) and M4.2 (system testing) are done; M4.3 (optimization) is only partly done (one measured experiment, several fixes made after failures; see "Not done"). Login accounts and a guide in the app were added because the app is meant to be shared. **Everything runs on synthetic data**; no real personal data is used. All numbers below come from the author's own runs unless a line says "sandbox".
 
 | Task | Status | Where |
@@ -406,7 +433,7 @@ M4.1 (application tracking) and M4.2 (system testing) are done; M4.3 (optimizati
 | Login, per-student access, guide | Done | `src/auth.py`, `app/auth_ui.py`, `app/guide.py`, `app/main.py` |
 | M4.2 End-to-end, RAG, routing and conversation tests | Done (small samples) | `scripts/e2e_workflow.py`, `eval_rag_m4.py`, `eval_routing_m4.py`, `eval_conversations_m4.py` |
 | M4.3 Optimization | Partly done | one measured experiment (skill-name matching), fixes after failures, see below |
-| M4.4 Documentation, report, demo | README section done; the project report (PDF) and the demo script are separate files in `docs/` | this README, `docs/ACCA_Project_Report.pdf`, `docs/ACCA_Demo_Script.md` |
+| M4.4 Documentation, report, demo | README section done; the project report and the demo script are not in this repository yet | this README |
 | Deployment on a public host | **Not done** at the time of writing | see "Deployment" |
 
 **App layout.** The app now starts with a login page (Log in / Sign up). After login every tab shows only the logged-in student. The sidebar shows the progress (profile saved, internships matched, resume saved in the tracker, applications tracked) and the next step; each tab starts with one line that says what it is for. There are seven tabs: Profile, Matching, Skill gap, Interview prep, Resume & cover letter, Career assistant and **Application tracker**.
@@ -563,3 +590,65 @@ Offline tests: `python -m scripts.test_<name>` (`test_tracker_logic`, `test_trac
 
 ### Process notes
 An AI assistant (Claude) was used for code, test and documentation drafts and for sandbox checks. The author ran every script and test on her own machine, ran the app in the browser, and read the outputs; checks that were only run in the assistant's sandbox are labelled "sandbox" above. The mentor was told about the AI assistance.
+
+## After 16 December
+
+The numbers in the Milestone 1 to 4 sections were **not rerun** after these changes.
+
+### Changes
+
+| Date (December 2026) | Change |
+|---|---|
+| 17 | New interface and navigation under the name CraftMyCareer; preparation for Streamlit Cloud (committed search index, demo account seeding) |
+| 18 | Chosen target internship kept across pages; matching results saved; profile page; skill pill styles; Crafty sees the opportunity list and target internship |
+| 19 | Groq and NVIDIA backups behind the Gemini models; dev container folder added |
+| 23 to 24 | Round-2 conversation test; fix so advice questions do not build documents; Crafty answers from the latest generated documents |
+| 26 | Crafty keeps the opportunity list and all generated documents; offline tests run in GitHub Actions; Agile sheets updated |
+
+### Results
+
+These are small experiments: synthetic profile, one run for each stage, cases written by the developer. Tests and checks were written before the first run of each.
+
+| Test | Before fixes | After fixes |
+|---|---|---|
+| Round-2 conversations, turns passing all code checks (9 turns) | 6 of 9 | 9 of 9 |
+| Advice questions that did not build documents (6 cases) | 2 of 6 | 4 of 6, then 6 of 6, then 6 of 6 |
+| Explicit requests that still built documents (6 cases) | 6 of 6 | 6 of 6 in every run |
+| Questions about a generated resume (4 checks) | 1 of 4 | 3 of 4 |
+
+How to read these:
+- **The code checks are generous.** A separate AI reading of the round-2 answers was lower: about 4 of 9 before and 4 to 5 of 9 after.
+- **These were changes made after seeing results.** The baseline result files are kept next to the later ones in `data/eval/`.
+- In the document test, one setup answer of the after run named the wrong job id, and the test script was changed between the two runs to save the resume of each turn.
+- **The last memory fixes of 26 December have offline tests only.** The round-2 and document tests were not rerun after them.
+
+**Backup providers (informal check).** Each backup provider parsed 3 synthetic resumes and passed the script's field checks (`data/eval/backup_parse_check.json`). This covers parsing only, not the quality of the other agents.
+
+**Manual testing.** Exploratory testing by the author in Hinglish found most of the new problems. It is not a score.
+
+### Tests and CI
+`python -m scripts.run_offline_tests` runs 25 test scripts with no real API calls. GitHub Actions (`.github/workflows/tests.yml`) runs them on pull requests and on `main`.
+
+### Known problems
+- Crafty cannot pass instructions to the resume tool: a request to change something builds a new resume that ignores the instruction.
+- A score explained in Crafty is computed again and can differ from the score on the page.
+- "The first one" is read from the latest list in the chat, which may not be the list on a page.
+- Advice can be vague or agreeing, and Crafty does not compare two projects usefully.
+- Numbers from project descriptions are not always kept in a tailored resume.
+- Summaries are written in the third person.
+- "Retrieval similarity" is shown to students, and many match scores are equal.
+- Chat history and preferences are not stored in the database, and the skill roadmap is not shared between pages.
+- The assistant may call more tools than needed (not measured).
+
+### Not built yet
+PDF download of the resume and cover letter, ATS-style keyword and format check, mock interview with feedback, verified learning resources, study schedule, live view of Crafty's steps, LangGraph comparison, real job data and a durable database.
+
+### Reproduce
+These use real Gemini calls, except the offline tests. Run them from the project root. Running a script again can change the saved files in `data/eval/`.
+
+```
+python -m scripts.run_offline_tests
+python -m scripts.eval_routing_advice after
+python -m scripts.eval_document_memory after
+python -c "import os, runpy; os.environ['GROQ_API_KEY']=''; os.environ['NVIDIA_API_KEY']=''; runpy.run_module('scripts.eval_conversations_m5', run_name='__main__')"
+```
